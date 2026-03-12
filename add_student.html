@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Add Student</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+body{
+font-family:Arial;
+background:#f1f3f4;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.container{
+background:white;
+padding:40px;
+width:380px;
+border-radius:10px;
+box-shadow:0 4px 12px rgba(0,0,0,0.1);
+text-align:center;
+}
+
+input{
+width:100%;
+padding:12px;
+margin:10px 0;
+border:1px solid #ccc;
+border-radius:5px;
+}
+
+button{
+width:100%;
+padding:12px;
+background:#1a73e8;
+color:white;
+border:none;
+border-radius:5px;
+cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Add Student</h2>
+
+<input id="name" placeholder="Student Name">
+<input id="matrix_number" placeholder="Matrix Number">
+<input id="email" placeholder="Email">
+<input id="phone" placeholder="Phone">
+
+<button onclick="addStudent()">Add Student</button>
+
+<br><br>
+<button onclick="location.href='menu.html'">Back</button>
+
+</div>
+
+<script>
+
+const supabaseUrl="https://gbzfcmgdocqzjtclofjg.supabase.co"
+const supabaseKey="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdiemZjbWdkb2Nxemp0Y2xvZmpnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzMyMzcxMzMsImV4cCI6MjA4ODgxMzEzM30.WivFZClbY3AP1KYyKTeS1IzmVixeHoQpvEvPK3HLhZA"
+
+const supabaseClient=supabase.createClient(supabaseUrl,supabaseKey)
+
+async function addStudent(){
+
+let name=document.getElementById("name").value.trim()
+let matrix=document.getElementById("matrix_number").value.trim()
+let email=document.getElementById("email").value.trim()
+let phone=document.getElementById("phone").value.trim()
+
+if(name==""||matrix==""||email==""||phone==""){
+alert("Fill all fields")
+return
+}
+
+const { error } = await supabaseClient
+.from("students")
+.insert([{name,matrix_number:matrix,email,phone}])
+
+if(error){
+alert(error.message)
+}else{
+alert("Student added")
+}
+
+}
+
+</script>
+
+</body>
+</html>
